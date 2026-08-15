@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #13252b;
+  --ink-soft: #1d363e;
+  --fog: #e7eef0;
+  --mist: #c5d5d9;
+  --thread: #c45c3e;
+  --thread-deep: #9a3f28;
+  --gold: #c6a15b;
+  --panel: rgba(255, 255, 255, 0.06);
+  --line: rgba(231, 238, 240, 0.16);
+  --background: var(--ink);
+  --foreground: var(--fog);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--fog);
+  font-family: var(--font-sans), sans-serif;
+  background:
+    radial-gradient(1200px 700px at 12% -10%, rgba(198, 161, 91, 0.18), transparent 55%),
+    radial-gradient(900px 600px at 100% 0%, rgba(196, 92, 62, 0.16), transparent 50%),
+    linear-gradient(165deg, #0f1c21 0%, #13252b 42%, #1a3038 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(
+      -18deg,
+      transparent 0 10px,
+      rgba(231, 238, 240, 0.015) 10px 11px
+    ),
+    repeating-linear-gradient(
+      72deg,
+      transparent 0 14px,
+      rgba(198, 161, 91, 0.02) 14px 15px
+    );
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}

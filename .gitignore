@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+backend/storage/uploads/*
+backend/storage/jobs/*
+!backend/storage/uploads/.gitkeep
+!backend/storage/jobs/.gitkeep
+
+# Node
+node_modules/
+frontend/.next/
+frontend/out/
+npm-debug.log*
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
