@@ -221,7 +221,7 @@ stateDiagram-v2
 
 ## Suggested API surface (MVP)
 
-```
+```text
 POST   /api/jobs                 # upload artwork + settings
 GET    /api/jobs/{id}            # status + progress
 GET    /api/jobs/{id}/preview    # stitch simulation payload
