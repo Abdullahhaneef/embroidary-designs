@@ -1,0 +1,15 @@
+{
+  "name": "embroidery-designs-docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Documentation tooling for the Embroidery Designs project (Markdown lint + Mermaid diagram validation).",
+  "scripts": {
+    "lint:md": "markdownlint-cli2",
+    "docs:render": "node -e \"require('fs').mkdirSync('build',{recursive:true})\" && mmdc --puppeteerConfigFile .cursor/puppeteer-config.json -i docs/mvp-and-flows.md -o build/mvp-and-flows.md -e svg",
+    "docs:check": "npm run lint:md && npm run docs:render"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.16.0",
+    "markdownlint-cli2": "^0.23.2"
+  }
+}
