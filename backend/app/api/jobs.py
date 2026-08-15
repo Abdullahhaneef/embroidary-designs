@@ -103,3 +103,49 @@ def get_dst(job_id: str) -> FileResponse:
         media_type="application/octet-stream",
         filename=f"{job_id}.dst",
     )
+
+
+@router.get("/{job_id}/export.pes")
+def get_pes(job_id: str) -> FileResponse:
+    """PES is preferred for online viewers because it carries thread colours
+    natively — the DST format does not, so plain-DST viewers show a rainbow
+    palette instead of the design's real threads."""
+    record = job_store.get(job_id)
+    if not record:
+        raise HTTPException(status_code=404, detail="Job not found")
+    base = record.dst_path or (record.job_dir() / f"{job_id}.dst")
+    path = base.with_suffix(".pes")
+    if not path.exists():
+        raise HTTPException(status_code=409, detail="PES not ready")
+    return FileResponse(
+        path,
+        media_type="application/octet-stream",
+        filename=f"{job_id}.pes",
+    )
+
+
+@router.get("/{job_id}/export.zip")
+def get_bundle(job_id: str) -> FileResponse:
+    """Bundle DST + EDR + INF + PES together. DST viewers that read EDR/INF
+    sidecars only see the correct colours when the sidecar sits next to the
+    DST — shipping them zipped means downstream tools can extract everything
+    into the same folder."""
+    import zipfile
+
+    record = job_store.get(job_id)
+    if not record:
+        raise HTTPException(status_code=404, detail="Job not found")
+    base = record.dst_path or (record.job_dir() / f"{job_id}.dst")
+    if not base.exists():
+        raise HTTPException(status_code=409, detail="Job not ready")
+    bundle = base.with_suffix(".zip")
+    with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as zf:
+        for suffix in (".dst", ".edr", ".inf", ".pes"):
+            sidecar = base.with_suffix(suffix)
+            if sidecar.exists():
+                zf.write(sidecar, arcname=sidecar.name)
+    return FileResponse(
+        bundle,
+        media_type="application/zip",
+        filename=f"{job_id}.zip",
+    )

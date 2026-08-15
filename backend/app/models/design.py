@@ -49,6 +49,9 @@ class Region(BaseModel):
     color_hex: str = "#000000"
     color_index: int = 0
     polygon: list[Point] = Field(default_factory=list)
+    # Interior cutouts (letter counters, mascot silhouettes carved out of a
+    # ribbon, etc.). Fill algorithms must skip these using an even-odd rule.
+    holes: list[list[Point]] = Field(default_factory=list)
     area_mm2: float = 0.0
     column_width_mm: float | None = None
 

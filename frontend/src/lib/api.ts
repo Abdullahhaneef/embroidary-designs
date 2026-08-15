@@ -72,3 +72,11 @@ export function designUrl(jobId: string) {
 export function dstUrl(jobId: string) {
   return `${API_BASE}/api/jobs/${jobId}/export.dst`;
 }
+
+export function pesUrl(jobId: string) {
+  return `${API_BASE}/api/jobs/${jobId}/export.pes`;
+}
+
+export function bundleUrl(jobId: string) {
+  return `${API_BASE}/api/jobs/${jobId}/export.zip`;
+}

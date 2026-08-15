@@ -3,11 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { StitchPreview } from "@/components/StitchPreview";
 import {
+  bundleUrl,
   createJob,
   designUrl,
   dstUrl,
   getJob,
   getPreview,
+  pesUrl,
   type JobStatusResponse,
   type PreviewPayload,
 } from "@/lib/api";
@@ -234,10 +236,23 @@ export default function HomePage() {
             {job?.job_id && step === "ready" && (
               <>
                 <a
+                  href={bundleUrl(job.job_id)}
+                  className="border border-[var(--gold)] bg-[var(--gold)] px-5 py-3 text-sm font-medium tracking-wide text-[#1a1610] transition hover:brightness-110"
+                >
+                  Download bundle (DST + PES)
+                </a>
+                <a
                   href={dstUrl(job.job_id)}
                   className="border border-[var(--gold)] px-5 py-3 text-sm tracking-wide text-[var(--gold)] transition hover:bg-[rgba(198,161,91,0.12)]"
                 >
-                  Download DST
+                  DST only
+                </a>
+                <a
+                  href={pesUrl(job.job_id)}
+                  className="border border-[var(--line)] px-5 py-3 text-sm tracking-wide text-[var(--fog)] transition hover:bg-[rgba(255,255,255,0.04)]"
+                  title="Includes thread colours natively — best for online viewers."
+                >
+                  PES (with colours)
                 </a>
                 <a
                   href={designUrl(job.job_id)}
